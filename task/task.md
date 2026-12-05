@@ -9,7 +9,7 @@ Role (Admin, Utilisateur)
   - Menu:
     - Dashboard
       - Graphe des livres les plus empruntés
-      - Graphe de contribution des utilisateurs à la publication des livres
+      - Graphe de contribution des utilisateurs à l'emprunt des livres
     - Utilisateurs
       - Liste des utilisateurs
         - Informations

@@ -1,45 +1,45 @@
 -- sqlite3 biblio.db
-CREATE DATABASE IF NOT EXISTS biblio_review;
-USE biblio_review;
+
+PRAGMA foreign_keys = ON;
 
 CREATE TABLE role (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    libelle VARCHAR(50) NOT NULL UNIQUE
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle TEXT NOT NULL UNIQUE
 );
 
 CREATE TABLE utilisateur (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    nom VARCHAR(50) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    mot_de_passe VARCHAR(255) NOT NULL,
-    actif BOOLEAN NOT NULL DEFAULT TRUE,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    mot_de_passe TEXT NOT NULL,
+    actif INTEGER NOT NULL DEFAULT 1 CHECK (actif IN (0, 1)),
     date_arrivee DATE NOT NULL,
-    role_id INT NOT NULL,
+    role_id INTEGER NOT NULL,
     FOREIGN KEY (role_id) REFERENCES role(id)
 );
 
 CREATE TABLE livre (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    titre VARCHAR(255) NOT NULL,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    titre TEXT NOT NULL,
     description TEXT,
-    auteur VARCHAR(255),
+    auteur TEXT,
     date_publication DATE,
-    est_supprime BOOLEAN NOT NULL DEFAULT FALSE
+    est_supprime INTEGER NOT NULL DEFAULT 0 CHECK (est_supprime IN (0, 1))
 );
 
 CREATE TABLE historique_suppression (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    livre_id INT NOT NULL,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    livre_id INTEGER NOT NULL,
     date_suppression DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    utilisateur_id INT NOT NULL,
+    utilisateur_id INTEGER NOT NULL,
     FOREIGN KEY (livre_id) REFERENCES livre(id),
     FOREIGN KEY (utilisateur_id) REFERENCES utilisateur(id)
 );
 
 CREATE TABLE emprunt (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    livre_id INT NOT NULL,
-    utilisateur_id INT NOT NULL,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    livre_id INTEGER NOT NULL,
+    utilisateur_id INTEGER NOT NULL,
     date_emprunt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     date_retour_prevue DATETIME NOT NULL,
     date_retour DATETIME,
@@ -48,9 +48,9 @@ CREATE TABLE emprunt (
 );
 
 CREATE TABLE notification (
-    id INT PRIMARY KEY AUTO_INCREMENT,
-    expediteur_id INT NOT NULL,
-    recepteur_id INT NOT NULL,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    expediteur_id INTEGER NOT NULL,
+    recepteur_id INTEGER NOT NULL,
     message TEXT NOT NULL,
     date_notification DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (expediteur_id) REFERENCES utilisateur(id),
