@@ -117,6 +117,7 @@ Role (Admin, Utilisateur)
     - description
     - propriétaire / auteur (FK -> Utilisateur)
     - date de publication
+    - est_supprime
 - Emprunt
     - id
     - livre (FK -> Livre)
