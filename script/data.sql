@@ -1,0 +1,1 @@
+INSERT INTO role (libelle) VALUES ('admin'), ('utilisateur');

@@ -1,9 +1,9 @@
-<?php 
+<?php
 
 namespace app\models;
 use PDO;
 
-class Model {
+class NotificationModel {
     private $db;
 
     public function __construct($db)
