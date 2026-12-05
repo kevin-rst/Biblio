@@ -118,6 +118,11 @@ Role (Admin, Utilisateur)
     - propriétaire / auteur (FK -> Utilisateur)
     - date de publication
     - est_supprime
+- Historique_suppression
+    - id
+    - livre (FK -> Livre)
+    - utilisateur (FK -> Utilisateur)
+    - date heure
 - Emprunt
     - id
     - livre (FK -> Livre)
