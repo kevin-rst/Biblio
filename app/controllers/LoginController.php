@@ -72,7 +72,7 @@ class LoginController {
 		}
 
 		session_destroy();
-		$this->app->redirect('/register');
+		$this->app->redirect('/');
 	}
 
     public function showMailForm() {

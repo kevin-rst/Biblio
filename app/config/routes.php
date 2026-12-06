@@ -20,7 +20,7 @@ use app\controllers\LoginController;
 $router->group('', function(Router $router) use ($app) {
 
 	$router->get('/', function() use ($app) {
-		$app->redirect('/register');
+		$app->redirect('/login');
 	});
 
 	$router->get('/register', [ RegisterController::class, 'showRegister' ]);
