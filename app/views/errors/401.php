@@ -1,3 +1,14 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$home = '/';
+if (isset($_SESSION['user']['role'])) {
+    $home = $_SESSION['user']['role'] === 'admin' ? '/admin' : '/utilisateur';
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +24,7 @@
         <p class="text-center">You're not authorized to access this page.</p>
 
         <p class="text-center">
-            <a href="<?= BASE_URL ?>/" class="btn btn-primary">Go to Home</a>
+            <a href="<?= BASE_URL ?><?= $home ?>" class="btn btn-primary">Go to Home</a>
         </p>
     </div>
 </body>

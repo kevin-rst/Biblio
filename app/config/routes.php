@@ -4,6 +4,7 @@ use app\controllers\HomeController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
+use app\controllers\LivreController;
 use flight\Engine;
 use flight\net\Router;
 
@@ -23,6 +24,7 @@ $router->group('', function(Router $router) use ($app) {
 		}
 
 		$_SESSION['user'] = [
+			'id' => $role === 'admin' ? 1 : 2,
 			'email' => 'user@gmail.com',
 			'role' => $role
 		];
@@ -45,7 +47,26 @@ $router->group('', function(Router $router) use ($app) {
 		return $app->redirect('/');
 	});
 
-	$router->get('/admin', [HomeController::class, 'admin'])->addMiddleware([AuthMiddleware::class, new RoleMiddleware($app, ['admin'])]);
-	$router->get('/utilisateur', [HomeController::class, 'utilisateur'])->addMiddleware([AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
+	$router->group('/admin', function(Router $router) use ($app) {
+
+		$router->get('', [HomeController::class, 'admin']);
+
+		$router->group('/livres', function(Router $router) {
+			$router->get('', [LivreController::class, 'index']);
+			$router->get('/@id', [LivreController::class, 'show']);
+		});
+
+	}, [AuthMiddleware::class, new RoleMiddleware($app, ['admin'])]);
+
+	$router->group('/utilisateur', function(Router $router) use ($app) {
+		
+		$router->get('', [HomeController::class, 'utilisateur']);
+
+		$router->group('/livres', function(Router $router) {
+			$router->get('', [LivreController::class, 'index']);
+			$router->get('/@id', [LivreController::class, 'show']);
+		});
+
+	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
 
 }, [ SecurityHeadersMiddleware::class ]);
