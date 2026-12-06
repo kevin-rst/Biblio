@@ -10,4 +10,13 @@ class EmpruntModel {
     {
         $this->db = $db;
     }
+
+    public function findByIdLivre($idLivre) {
+        $query = "SELECT * FROM v_emprunts WHERE livre_id = ?";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$idLivre]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
