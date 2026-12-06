@@ -13,8 +13,8 @@ CREATE TABLE utilisateur (
     email TEXT NOT NULL UNIQUE,
     mot_de_passe TEXT NOT NULL,
     actif INTEGER NOT NULL DEFAULT 1 CHECK (actif IN (0, 1)),
-    date_arrivee DATE NOT NULL,
-    role_id INTEGER NOT NULL,
+    date_arrivee DATE NOT NULL DEFAULT (DATE('now')),
+    role_id INTEGER NOT NULL DEFAULT 2,
     FOREIGN KEY (role_id) REFERENCES role(id)
 );
 

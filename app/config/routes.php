@@ -4,6 +4,8 @@ use app\controllers\HomeController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
+use app\controllers\RegisterController;
+use app\controllers\LoginController;
 
 /** 
  * @var Router $router
@@ -13,6 +15,28 @@ use flight\net\Router;
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 $router->group('', function(Router $router) use ($app) {
 
-	$router->get('/', [HomeController::class, 'index']);
+	$router->get('/', function() use ($app) {
+		$app->redirect('/register');
+	});
+
+	$router->get('/register', [ RegisterController::class, 'showRegister' ]);
+	$router->post('/register', [ RegisterController::class, 'postRegister' ]);
+
+	$router->get('/login', [ LoginController::class, 'showLogin' ]);
+	$router->post('/login', [ LoginController::class, 'postLogin' ]);
+
+	$router->get('/reset', [ LoginController::class, 'showMailForm' ]);
+	$router->post('/reset', [ LoginController::class, 'reset' ]);
+
+	$router->post('/resetMdp', [ LoginController::class, 'resetMdp' ]);
+	$router->get('/resetMdp', [ LoginController::class, 'showMdpForm' ]);
+
+	$router->get('/logout', [ LoginController::class, 'logout' ]);
+
+	$router->group('/frontoffice', function() use ($router, $app) {
+		$router->get('/', function() use ($app) {
+			$app->render('frontoffice/index');
+		});
+	});
 
 }, [ SecurityHeadersMiddleware::class ]);
