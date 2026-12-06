@@ -41,16 +41,19 @@ class LoginController {
         if ($res['ok']) {
             $role = $roleRepo->getRoleByLibelle('utilisateur')['id'];
 
-            init_session();
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
 
             $user = $repo->getUserByEmail($res['values']['email']);
             $_SESSION['user']['id'] = $user['id'];
-            $_SESSION['user']['nom'] = $user['nom'];
-
+            
             if ($user['role_id'] == $role) {
-                $url = '/frontoffice';
+                $url = '/utilisateur';
+                $_SESSION['user']['role'] = 'utilisateur';
             } else {
-                $url = '/backoffice';
+                $url = '/admin';
+                $_SESSION['user']['role'] = 'admin';
             }
             $this->app->redirect($url);
             return;

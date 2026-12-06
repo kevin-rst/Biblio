@@ -7,8 +7,8 @@ require_once(__DIR__ ."/../../includes/utils.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Biblio</title>
-  <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
-  <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/perso/login.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
+    <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
     <h1>Login</h1>

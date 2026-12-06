@@ -36,41 +36,6 @@ $router->group('', function(Router $router) use ($app) {
 
 	$router->get('/logout', [ LoginController::class, 'logout' ]);
 
-	$router->group('/frontoffice', function() use ($router, $app) {
-		$router->get('/', function() use ($app) {
-			$app->render('frontoffice/index');
-		});
-	});
-	
-	$router->get('/login/@role', function($role) use ($app) {
-		if (session_status() === PHP_SESSION_NONE) {
-			session_start();
-		}
-
-		$_SESSION['user'] = [
-			'id' => $role === 'admin' ? 1 : 2,
-			'email' => 'user@gmail.com',
-			'role' => $role
-		];
-
-		if ($role == 'admin') {
-			return $app->redirect('/admin');
-		} elseif ($role == 'utilisateur') {
-			return $app->redirect('/utilisateur');
-		} else {
-			return $app->redirect('/');
-		}
-	});
-
-	$router->get('/logout', function() use ($app) {
-		if (session_status() === PHP_SESSION_NONE) {
-			session_start();
-		}
-
-		session_destroy();
-		return $app->redirect('/');
-	});
-
 	$router->group('/admin', function(Router $router) use ($app) {
 
 		$router->get('', [HomeController::class, 'admin']);

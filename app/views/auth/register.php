@@ -7,9 +7,8 @@ require_once(__DIR__ . "/../../includes/utils.php");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register-Biblio</title>
-  <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
-  <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap-icons.css">
-  <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/perso/register.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
+    <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
     <?php if (!empty($success)): ?>
@@ -18,7 +17,7 @@ require_once(__DIR__ . "/../../includes/utils.php");
         <span>Inscription confirmée • Vous pouvez vous connecter</span>
         </div>
     <?php endif; ?>
-    
+
     <h1>Formulaire d'inscription</h1>
 
     <form method="post" action="<?= BASE_URL ?>/register">

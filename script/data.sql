@@ -13,13 +13,14 @@ INSERT INTO role (libelle) VALUES
 -- 2. UTILISATEURS
 -- =========================================
 
+-- mdp: okokOKOK1!
 INSERT INTO utilisateur (
     nom, email, mot_de_passe, actif, date_arrivee, role_id
 ) VALUES
 (
     'Kevin',
     'admin@biblio.com',
-    'admin123',
+    '$2y$10$x8AOA3m9MP/a6sSJMLixcujgU3xIOuL2pS42zxwKgtM2jp1f6zhTK',
     1,
     '2025-01-10',
     1
@@ -27,7 +28,7 @@ INSERT INTO utilisateur (
 (
     'Manoa',
     'user@biblio.com',
-    'user123',
+    '$2y$10$x8AOA3m9MP/a6sSJMLixcujgU3xIOuL2pS42zxwKgtM2jp1f6zhTK',
     1,
     '2025-02-15',
     2

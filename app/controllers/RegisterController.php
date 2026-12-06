@@ -54,9 +54,9 @@ class RegisterController
 
             $user = $repo->getUser($res['values']['nom']);
             $_SESSION['user']['id'] = $user['id'];
-            $_SESSION['user']['nom'] = $user['nom'];
+            $_SESSION['user']['role'] = 'utilisateur';
 
-            $this->app->redirect('/frontoffice');
+            $this->app->redirect('/utilisateur');
             return;
         }
 
