@@ -142,7 +142,7 @@ class EmpruntController {
         $datePrevue = new \DateTime($emprunt['date_retour_prevue']);
 
         $dureeRetard = $dateActuelle->diff($datePrevue)->days;
-        $message = "L'emprunt du livre ({$emprunt['livre_titre']}) est en retard de {$dureeRetard} jours.";
+        $message = "L'emprunt du livre ({$emprunt['livre_titre']}) est en retard de {$dureeRetard} jours. Veuillez le retourner au plus vite.";
 
         if (session_status() === PHP_SESSION_NONE) {
             session_start();

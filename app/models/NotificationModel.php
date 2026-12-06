@@ -19,4 +19,14 @@ class NotificationModel {
 
         return $stmt->execute([$data['expediteur_id'], $data['recepteur_id'], $data['message']]);
     }
+
+    public function findByRecepteurId($recepteurId) 
+    {
+        $query = "SELECT * FROM v_notifications WHERE recepteur_id = ? ORDER BY date_notification DESC";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$recepteurId]);
+        
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

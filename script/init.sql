@@ -74,3 +74,18 @@ SELECT
 FROM emprunt e
 JOIN livre l ON e.livre_id = l.id
 JOIN utilisateur u ON e.utilisateur_id = u.id;
+
+CREATE VIEW v_notifications AS
+SELECT 
+    n.id,
+    n.expediteur_id,
+    n.recepteur_id,
+    n.message,
+    n.date_notification,
+    u_expediteur.nom AS expediteur_nom,
+    u_expediteur.email AS expediteur_email,
+    u_recepteur.nom AS recepteur_nom,
+    u_recepteur.email AS recepteur_email
+FROM notification n
+JOIN utilisateur u_expediteur ON n.expediteur_id = u_expediteur.id
+JOIN utilisateur u_recepteur ON n.recepteur_id = u_recepteur.id;
