@@ -1,0 +1,30 @@
+<?php
+require_once( __DIR__ . '/../../includes/utils.php');
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mot de passe oublié</title>
+</head>
+<body>
+    <h1>Mot de passe oublié</h1>
+
+    <?php if (!empty($success)): ?>
+        <div class="alert alert-success" role="alert">
+            <?= e($success) ?>
+        </div>
+    <?php endif; ?>
+
+    <form action="<?= BASE_URL ?>/reset" method="post">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" class="form-control <?= cls_invalid($errors, 'email') ?>" value="<?= e($values['email'] ?? '') ?>" placeholder="Votre adresse e-mail">
+        <div class="invalid-feedback" id="email-error"><?= e($errors['email'] ?? '') ?></div>
+        <br>
+        <button type="submit">Réinitialiser le mot de passe</button>
+    </form>
+
+    <a href="<?= BASE_URL ?>/login">Retour à la connexion</a>
+</body>
+</html>
