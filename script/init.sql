@@ -56,3 +56,21 @@ CREATE TABLE notification (
     FOREIGN KEY (expediteur_id) REFERENCES utilisateur(id),
     FOREIGN KEY (recepteur_id) REFERENCES utilisateur(id)
 );
+
+CREATE VIEW v_emprunts AS
+SELECT 
+    e.id,
+    e.livre_id,
+    e.utilisateur_id,
+    e.date_emprunt,
+    e.date_retour_prevue,
+    e.date_retour,
+    l.id AS livre_id,
+    l.titre AS livre_titre,
+    l.description AS livre_description,
+    l.auteur AS livre_auteur,
+    l.date_publication AS livre_date_publication,
+    u.nom AS utilisateur_nom
+FROM emprunt e
+JOIN livre l ON e.livre_id = l.id
+JOIN utilisateur u ON e.utilisateur_id = u.id;

@@ -89,9 +89,11 @@ Role (Admin, Utilisateur)
 ## TABLES ET RELATIONS
 
 - Role
+
   - id
   - libelle (admin, utilisateur)
 - Utilisateur
+
   - id
   - nom
   - email
@@ -100,17 +102,21 @@ Role (Admin, Utilisateur)
   - date d'arrivée
   - role (FK -> Role)
 - Livre
+
   - id
   - titre
   - description
+  - auteur
   - date de publication
   - est_supprime
 - Historique_suppression
+
   - id
   - livre (FK -> Livre)
   - utilisateur (FK -> Utilisateur)
   - date heure
 - Emprunt
+
   - id
   - livre (FK -> Livre)
   - date d'emprunt
@@ -118,6 +124,7 @@ Role (Admin, Utilisateur)
   - date de retour
   - user_id (FK -> utilisateur)
 - Notification
+
   - id
   - expéditeur (FK -> Utilisateur [role:admin])
   - récepteur (FK -> Utilisateur [role:utilisateur])
