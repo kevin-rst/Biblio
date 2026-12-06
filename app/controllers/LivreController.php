@@ -5,6 +5,7 @@ namespace app\controllers;
 use flight\Engine;
 use app\models\LivreModel;
 use app\models\EmpruntModel;
+use app\services\LivreValidator;
 
 class LivreController {
     protected Engine $app;
@@ -54,5 +55,76 @@ class LivreController {
 
         $role = $_SESSION['user']['role'];
         $this->app->render($role . '/livres/detail', ['livre' => $livre, 'emprunts' => $emprunts]);
+    }
+
+    public function showForm($id = null) 
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if ($id) {
+            $model = new LivreModel($this->app->db());
+            $livre = $model->findById($id);
+
+            if (!$livre) {
+                $this->app->response()->status(404);
+                $this->app->render('errors/404');
+                return;
+            }
+
+            $this->app->render($_SESSION['user']['role'] . '/livres/form', [
+                'values' => $livre,
+                'errors' => ['titre' => '', 'description' => '', 'auteur' => '', 'date_publication' => ''],
+                'success' => false,
+            ]);
+            return;
+        }
+
+        $role = $_SESSION['user']['role'];
+        $this->app->render($role . '/livres/form', [
+            'values' => ['id' => '', 'titre' => '', 'description' => '', 'auteur' => '', 'date_publication' => date('Y-m-d')],
+            'errors' => ['titre' => '', 'description' => '', 'auteur' => '', 'date_publication' => ''],
+            'success' => false,
+        ]);
+    }
+
+    public function save()
+    {
+        $model = new LivreModel($this->app->db());
+
+        $request = $this->app->request();
+        $input = [
+            'id' => $request->data->id,
+            'titre' => $request->data->titre,
+            'description' => $request->data->description,
+            'auteur' => $request->data->auteur,
+            'date_publication' => $request->data->date_publication,
+        ];
+
+        $res = LivreValidator::validate($input);
+
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        $role = $_SESSION['user']['role'];
+
+        if ($res['ok']) {
+            if ($res['values']['id']) {
+                $model->update($res['values']);
+            } else {
+                $model->insert($res['values']);
+            }
+            
+            $this->app->redirect('/' . $role . '/livres');
+            return;
+        }
+
+        $this->app->render($role . '/livres/form', [
+            'values' => $res['values'],
+            'errors' => $res['errors'],
+            'success' => false,
+        ]);
     }
 }

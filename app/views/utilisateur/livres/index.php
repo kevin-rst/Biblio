@@ -35,7 +35,7 @@
                         <td><button class="btn btn-sm <?= htmlspecialchars($livre['is_disponible']) ? 'btn-success' : 'btn-danger' ?>"><?= htmlspecialchars($livre['is_disponible']) ? 'Disponible' : 'En cours' ?></button></td>
                         <td>
                             <?php if ($livre['is_disponible']): ?>
-                                <a href="#" class="btn btn-sm btn-primary">Emprunter</a>
+                                <a href="<?= BASE_URL ?>/utilisateur/emprunts/showForm/<?= $livre['id'] ?>" class="btn btn-sm btn-primary">Emprunter</a>
                             <?php endif; ?>
                         </td>
                         <td><a href="<?= BASE_URL ?>/utilisateur/livres/<?= $livre['id'] ?>">Voir</a></td>

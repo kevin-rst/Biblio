@@ -8,6 +8,8 @@
     <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
+    <?php include __DIR__ . '/../menu/header.php' ?>
+
     <div class="container mt-5">
         <h1 class="text-center">Détails du livre No. <?= htmlspecialchars($livre['id']) ?></h1>
         <div class="card mt-4">
@@ -19,7 +21,7 @@
 
                 <?php if ($livre['is_disponible']): ?>
                     <p class="card-text"><strong>Statut:</strong> <span class="text-success">Disponible</span></p>
-                    <a href="#"><button>Emprunter</button></a>
+                    <a href="<?= BASE_URL ?>/utilisateur/emprunts/showForm/<?= $livre['id'] ?>"><button>Emprunter</button></a>
                 <?php else: ?>
                     <p class="card-text"><strong>Statut:</strong> <span class="text-danger">En cours d'emprunt</span></p>
                 <?php endif; ?>
