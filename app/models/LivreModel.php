@@ -42,4 +42,32 @@ class LivreModel {
 
         return $result['count'] == 0;
     }
+
+    public function titreExists($titre)
+    {
+        $query = "SELECT 1 FROM livre WHERE titre = ? LIMIT 1";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$titre]);
+
+        return (bool)$stmt->fetchColumn();
+    }
+
+    public function insert($values)
+    {
+        $query = "INSERT INTO livre (titre, description, auteur, date_publication) VALUES (?, ?, ?, ?)";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$values['titre'], $values['description'], $values['auteur'], $values['date_publication']]);
+
+        return $this->db->lastInsertId();
+    }
+
+    public function update($values)
+    {
+        $query = "UPDATE livre SET titre = ?, description = ?, auteur = ?, date_publication = ? WHERE id = ?";
+
+        $stmt = $this->db->prepare($query);
+        return $stmt->execute([$values['titre'], $values['description'], $values['auteur'], $values['date_publication'], $values['id']]);
+    }
 }

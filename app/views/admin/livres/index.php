@@ -12,6 +12,9 @@
 
     <div class="container mt-5">
         <h1 class="text-center">Liste des Livres</h1>
+
+        <a href="<?= BASE_URL ?>/admin/livres/showForm"><button>Ajouter un livre</button></a>
+
         <table class="table table-striped">
             <thead>
                 <tr>
@@ -32,7 +35,7 @@
                         <td><?= htmlspecialchars($livre['auteur']) ?></td>
                         <td><?= htmlspecialchars($livre['date_publication']) ?></td>
                         <td><a href="<?= BASE_URL ?>/admin/livres/<?= $livre['id'] ?>">Voir</a></td>
-                        <td><a href="#">Modifier</a></td>
+                        <td><a href="<?= BASE_URL ?>/admin/livres/showForm/<?= $livre['id'] ?>">Modifier</a></td>
                         <td><a href="#">Supprimer</a></td>
                     </tr>
                 <?php endforeach; ?>

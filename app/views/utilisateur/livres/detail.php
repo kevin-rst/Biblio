@@ -8,6 +8,8 @@
     <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
+    <?php include __DIR__ . '/../menu/header.php' ?>
+
     <div class="container mt-5">
         <h1 class="text-center">Détails du livre No. <?= htmlspecialchars($livre['id']) ?></h1>
         <div class="card mt-4">

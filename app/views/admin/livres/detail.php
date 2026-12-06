@@ -11,6 +11,8 @@ $dateActuelle = new DateTime();
     <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
+    <?php include __DIR__ . '/../menu/header.php' ?>
+
     <div class="container mt-5">
         <h1 class="text-center">Détails du livre No. <?= htmlspecialchars($livre['id']) ?></h1>
         <div class="card mt-4">
@@ -20,7 +22,7 @@ $dateActuelle = new DateTime();
                 <p class="card-text"><strong>Date de publication:</strong> <?= htmlspecialchars($livre['date_publication']) ?></p>
                 <p class="card-text"><strong>Description:</strong> <?= nl2br(htmlspecialchars($livre['description'])) ?></p>
 
-                <a href="#"><button>Modifier</button></a>
+                <a href="<?= BASE_URL ?>/admin/livres/showForm/<?= $livre['id'] ?>"><button>Modifier</button></a>
                 <a href="#"><button>Supprimer</button></a>
             </div>
         </div>

@@ -53,6 +53,9 @@ $router->group('', function(Router $router) use ($app) {
 
 		$router->group('/livres', function(Router $router) {
 			$router->get('', [LivreController::class, 'index']);
+			$router->post('', [LivreController::class, 'save']);
+			$router->get('/showForm', [LivreController::class, 'showForm']);
+			$router->get('/showForm/@id', [LivreController::class, 'showForm']);
 			$router->get('/@id', [LivreController::class, 'show']);
 		});
 
