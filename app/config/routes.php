@@ -5,6 +5,7 @@ use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
 use app\controllers\LivreController;
+use app\controllers\EmpruntController;
 use flight\Engine;
 use flight\net\Router;
 
@@ -57,6 +58,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/showForm', [LivreController::class, 'showForm']);
 			$router->get('/showForm/@id', [LivreController::class, 'showForm']);
 			$router->get('/@id', [LivreController::class, 'show']);
+			$router->get('/signaler/@empruntId', [EmpruntController::class, 'signaler']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['admin'])]);
@@ -68,6 +70,14 @@ $router->group('', function(Router $router) use ($app) {
 		$router->group('/livres', function(Router $router) {
 			$router->get('', [LivreController::class, 'index']);
 			$router->get('/@id', [LivreController::class, 'show']);
+		});
+
+		$router->group('/emprunts', function(Router $router) {
+			$router->get('', [EmpruntController::class, 'index']);
+			$router->post('', [EmpruntController::class, 'save']);
+			$router->get('/showForm', [EmpruntController::class, 'showForm']);
+			$router->get('/showForm/@livreId', [EmpruntController::class, 'showForm']);
+			$router->get('/retourner/@id', [EmpruntController::class, 'retourner']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);

@@ -43,6 +43,16 @@ class LivreModel {
         return $result['count'] == 0;
     }
 
+    public function findAllDisponibles()
+    {
+        $query = "SELECT * FROM livre WHERE id NOT IN (SELECT livre_id FROM emprunt WHERE date_retour IS NULL) ORDER BY titre ASC";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public function titreExists($titre)
     {
         $query = "SELECT 1 FROM livre WHERE titre = ? LIMIT 1";

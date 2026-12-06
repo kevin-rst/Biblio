@@ -21,7 +21,7 @@
 
                 <?php if ($livre['is_disponible']): ?>
                     <p class="card-text"><strong>Statut:</strong> <span class="text-success">Disponible</span></p>
-                    <a href="#"><button>Emprunter</button></a>
+                    <a href="<?= BASE_URL ?>/utilisateur/emprunts/showForm/<?= $livre['id'] ?>"><button>Emprunter</button></a>
                 <?php else: ?>
                     <p class="card-text"><strong>Statut:</strong> <span class="text-danger">En cours d'emprunt</span></p>
                 <?php endif; ?>
