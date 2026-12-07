@@ -2,6 +2,8 @@
 
 namespace app\controllers;
 
+include_once __DIR__ . '/../includes/utils.php';
+
 use flight\Engine;
 use app\models\EmpruntModel;
 use app\models\NotificationModel;
@@ -90,6 +92,7 @@ class EmpruntController {
             ];
             $model->insert($data);
 
+            setFlash('success', 'Emprunt effectué avec succès.');
             $this->app->redirect($role . '/emprunts');
             return;
         }
@@ -124,6 +127,7 @@ class EmpruntController {
         }
 
         $role = $_SESSION['user']['role'];
+        setFlash('success', 'Livre retourné avec succès.');
         $this->app->redirect($role . '/emprunts');
     }
 
@@ -156,7 +160,8 @@ class EmpruntController {
         $notificationModel->insert($data);
 
         $role = $_SESSION['user']['role'];
-
+        
+        setFlash('success', 'Signalement envoyé à ' . $emprunt['utilisateur_nom']);
         $this->app->redirect($role . '/livres/' . $emprunt['livre_id']);
     }
 }

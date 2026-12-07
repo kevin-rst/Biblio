@@ -2,6 +2,8 @@
 
 namespace app\controllers;
 
+include_once __DIR__ . '/../includes/utils.php';
+
 use flight\Engine;
 use app\models\LivreModel;
 use app\models\EmpruntModel;
@@ -113,8 +115,10 @@ class LivreController {
         if ($res['ok']) {
             if ($res['values']['id']) {
                 $model->update($res['values']);
+                setFlash('success', 'Livre modifié avec succès.');
             } else {
                 $model->insert($res['values']);
+                setFlash('success', 'Livre enregistré avec succès.');
             }
             
             $this->app->redirect('/' . $role . '/livres');

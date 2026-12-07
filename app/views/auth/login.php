@@ -1,5 +1,7 @@
 <?php
 require_once(__DIR__ ."/../../includes/utils.php");
+$flashSuccess = getFlash('success');
+$flashError = getFlash('error');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,6 +14,17 @@ require_once(__DIR__ ."/../../includes/utils.php");
 </head>
 <body>
     <h1>Login</h1>
+
+    <?php if ($flashSuccess): ?>
+        <div class="alert alert-success" role="alert">
+            <?= e($flashSuccess) ?>
+        </div>
+    <?php elseif ($flashError): ?>
+        <div class="alert alert-danger" role="alert">
+            <?= e($flashError) ?>
+        </div>
+    <?php endif; ?>
+    
 
     <?php if (!empty($success)): ?>
         <div class="alert alert-success" role="alert">

@@ -2,6 +2,8 @@
 
 namespace app\controllers;
 
+include_once __DIR__ . '/../includes/utils.php';
+
 use app\repositories\UserRolesRepository;
 use flight\Engine;
 use app\services\Validator;
@@ -56,6 +58,7 @@ class RegisterController
             $_SESSION['user']['id'] = $user['id'];
             $_SESSION['user']['role'] = 'utilisateur';
 
+            setFlash('success', 'Inscription réussie.');
             $this->app->redirect('/utilisateur');
             return;
         }

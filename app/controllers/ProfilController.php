@@ -2,6 +2,8 @@
 
 namespace app\controllers;
 
+include_once __DIR__ . '/../includes/utils.php';
+
 use flight\Engine;
 use app\models\UtilisateurModel;
 use app\models\NotificationModel;
@@ -102,6 +104,7 @@ class ProfilController {
         if ($res['ok']) {
             $utilisateurModel->updateProfil($res['values']);
 
+            setFlash('success', 'Profil modifié avec succès.');
             $this->app->redirect($role . '/profil');
             return;
         }
@@ -135,6 +138,7 @@ class ProfilController {
         if ($res['ok']) {
             $utilisateurModel->updatePassword($res['values']['id'], password_hash($res['values']['new_password'], PASSWORD_DEFAULT));
 
+            setFlash('success', 'Mot de passe changé avec succès.');
             $this->app->redirect($role . '/profil');
             return;
         }

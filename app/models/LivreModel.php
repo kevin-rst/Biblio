@@ -33,7 +33,8 @@ class LivreModel {
 
     public function isDisponible($id)
     {
-        $query = "SELECT COUNT(*) as count FROM emprunt WHERE livre_id = ? AND date_retour IS NULL";
+        $query = "SELECT COUNT(*) as count FROM emprunt WHERE livre_id = ? AND date_retour IS NULL 
+            AND livre_id NOT IN (SELECT id FROM livre WHERE est_supprime = 1)";
 
         $stmt = $this->db->prepare($query);
         $stmt->execute([$id]);
@@ -45,7 +46,8 @@ class LivreModel {
 
     public function findAllDisponibles()
     {
-        $query = "SELECT * FROM livre WHERE id NOT IN (SELECT livre_id FROM emprunt WHERE date_retour IS NULL) ORDER BY titre ASC";
+        $query = "SELECT * FROM livre WHERE est_supprime = 0 
+            AND id NOT IN (SELECT livre_id FROM emprunt WHERE date_retour IS NULL) ORDER BY titre ASC";
 
         $stmt = $this->db->prepare($query);
         $stmt->execute();
