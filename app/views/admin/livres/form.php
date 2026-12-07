@@ -1,6 +1,3 @@
-<?php
-require_once __DIR__ . '/../../../utils/utils.php';
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

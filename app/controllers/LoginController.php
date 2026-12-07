@@ -1,6 +1,9 @@
 <?php
 
 namespace app\controllers;
+
+include_once __DIR__ . '/../includes/utils.php';
+
 use flight\Engine;
 use app\services\Validator;
 use app\repositories\UserRepository;
@@ -55,6 +58,8 @@ class LoginController {
                 $url = '/admin';
                 $_SESSION['user']['role'] = 'admin';
             }
+
+            setFlash('success', 'Connexion réussie.');
             $this->app->redirect($url);
             return;
         }
@@ -72,6 +77,8 @@ class LoginController {
 		}
 
 		session_destroy();
+
+        setFlash('success', 'Déconnexion réussie.');
 		$this->app->redirect('/');
 	}
 
@@ -141,6 +148,7 @@ class LoginController {
             $repo->updatePassword($_SESSION['reset_email'], $passwordHash);
 
             session_destroy();
+            setFlash('success', 'Mot de passe changé avec succès.');
             $this->app->redirect('/login');
             return;
         }
