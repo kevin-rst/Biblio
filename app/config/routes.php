@@ -6,6 +6,7 @@ use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
 use app\controllers\LivreController;
 use app\controllers\EmpruntController;
+use app\controllers\ProfilController;
 use flight\Engine;
 use flight\net\Router;
 use app\controllers\RegisterController;
@@ -50,6 +51,14 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/signaler/@empruntId', [EmpruntController::class, 'signaler']);
 		});
 
+		$router->group('/profil', function(Router $router) {
+			$router->get('', [ProfilController::class, 'index']);
+			$router->get('/showForm/@id', [ProfilController::class, 'showForm']);
+			$router->post('/save', [ProfilController::class, 'save']);
+			$router->get('/showMdpForm/@id', [ProfilController::class, 'showMdpForm']);
+			$router->post('/saveMdp', [ProfilController::class, 'saveMdp']);
+		});
+
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['admin'])]);
 
 	$router->group('/utilisateur', function(Router $router) use ($app) {
@@ -67,6 +76,14 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/showForm', [EmpruntController::class, 'showForm']);
 			$router->get('/showForm/@livreId', [EmpruntController::class, 'showForm']);
 			$router->get('/retourner/@id', [EmpruntController::class, 'retourner']);
+		});
+
+		$router->group('/profil', function(Router $router) {
+			$router->get('', [ProfilController::class, 'index']);
+			$router->get('/showForm/@id', [ProfilController::class, 'showForm']);
+			$router->post('/save', [ProfilController::class, 'save']);
+			$router->get('/showMdpForm/@id', [ProfilController::class, 'showMdpForm']);
+			$router->post('/saveMdp', [ProfilController::class, 'saveMdp']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
